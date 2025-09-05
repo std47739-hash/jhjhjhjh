@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MovieHub - แนะนำเว็บดูหนังออนไลน์</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Kanit', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .star { color: #fbbf24; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="gradient-bg text-white py-16">
+        <div class="container mx-auto px-6 text-center">
+            <h1 class="text-5xl font-bold mb-4">🎬 MovieHub</h1>
+            <p class="text-xl opacity-90 mb-8">แนะนำเว็บไซต์ดูหนังออนไลน์ที่ดีที่สุด</p>
+            <div class="bg-white/20 backdrop-blur-sm rounded-full px-6 py-3 inline-block">
+                <span class="text-lg">🔥 อัปเดตล่าสุด 2024</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Search Section -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="max-w-2xl mx-auto">
+                <h2 class="text-3xl font-semibold text-center mb-8 text-gray-800">ค้นหาแพลตฟอร์มที่เหมาะกับคุณ</h2>
+                <div class="relative">
+                    <input type="text" id="searchInput" placeholder="ค้นหาตามชื่อเว็บ หรือประเภทหนัง..." 
+                           class="w-full px-6 py-4 text-lg border-2 border-gray-200 rounded-full focus:border-purple-500 focus:outline-none">
+                    <button onclick="searchPlatforms()" class="absolute right-2 top-2 bg-purple-600 text-white px-6 py-2 rounded-full hover:bg-purple-700 transition-colors">
+                        🔍 ค้นหา
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Platforms Grid -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">แพลตฟอร์มแนะนำ</h2>
+            <div id="platformsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Platforms will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">หมวดหมู่</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="bg-gradient-to-br from-red-500 to-pink-600 text-white p-6 rounded-xl text-center card-hover cursor-pointer" onclick="filterByCategory('action')">
+                    <div class="text-4xl mb-3">💥</div>
+                    <h3 class="text-xl font-semibold">แอคชั่น</h3>
+                </div>
+                <div class="bg-gradient-to-br from-blue-500 to-indigo-600 text-white p-6 rounded-xl text-center card-hover cursor-pointer" onclick="filterByCategory('drama')">
+                    <div class="text-4xl mb-3">🎭</div>
+                    <h3 class="text-xl font-semibold">ดราม่า</h3>
+                </div>
+                <div class="bg-gradient-to-br from-green-500 to-teal-600 text-white p-6 rounded-xl text-center card-hover cursor-pointer" onclick="filterByCategory('comedy')">
+                    <div class="text-4xl mb-3">😂</div>
+                    <h3 class="text-xl font-semibold">ตลก</h3>
+                </div>
+                <div class="bg-gradient-to-br from-purple-500 to-violet-600 text-white p-6 rounded-xl text-center card-hover cursor-pointer" onclick="filterByCategory('horror')">
+                    <div class="text-4xl mb-3">👻</div>
+                    <h3 class="text-xl font-semibold">สยองขวัญ</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tips Section -->
+    <section class="py-16 bg-gray-100">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">เทิปการเลือกเว็บดูหนัง</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-xl shadow-lg">
+                    <div class="text-5xl mb-4">🔒</div>
+                    <h3 class="text-2xl font-semibold mb-4 text-gray-800">ความปลอดภัย</h3>
+                    <p class="text-gray-600">เลือกเว็บที่มีใบอนุญาตและระบบรักษาความปลอดภัยที่ดี</p>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-lg">
+                    <div class="text-5xl mb-4">📱</div>
+                    <h3 class="text-2xl font-semibold mb-4 text-gray-800">รองรับทุกอุปกรณ์</h3>
+                    <p class="text-gray-600">ควรรองรับการดูบนมือถือ แท็บเล็ต และคอมพิวเตอร์</p>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-lg">
+                    <div class="text-5xl mb-4">🎬</div>
+                    <h3 class="text-2xl font-semibold mb-4 text-gray-800">คุณภาพเนื้อหา</h3>
+                    <p class="text-gray-600">มีหนังใหม่ ซีรีส์ดัง และคุณภาพภาพชัด HD-4K</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="gradient-bg text-white py-12">
+        <div class="container mx-auto px-6 text-center">
+            <h3 class="text-3xl font-bold mb-4">🎬 MovieHub</h3>
+            <p class="text-lg opacity-90 mb-6">แหล่งรวมข้อมูลแพลตฟอร์มดูหนังออนไลน์ที่ดีที่สุด</p>
+            <div class="bg-white/20 backdrop-blur-sm rounded-lg p-4 inline-block">
+                <p class="text-sm">⚠️ หมายเหตุ: เว็บไซต์นี้เป็นเพียงการแนะนำเท่านั้น กรุณาตรวจสอบความถูกต้องตามกฎหมายก่อนใช้งาน</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const platforms = [
+            {
+                name: "Netflix",
+                description: "แพลตฟอร์มสตรีมมิ่งระดับโลกที่มีเนื้อหาหลากหลาย",
+                rating: 4.8,
+                price: "เริ่มต้น ฿99/เดือน",
+                features: ["หนังใหม่", "ซีรีส์ดัง", "เนื้อหาออริจินัล", "รองรับ 4K"],
+                categories: ["action", "drama", "comedy"],
+                icon: "🎬",
+                color: "from-red-600 to-red-800"
+            },
+            {
+                name: "Disney+",
+                description: "บ้านของเนื้อหา Disney, Marvel, Star Wars และ Pixar",
+                rating: 4.7,
+                price: "เริ่มต้น ฿149/เดือน",
+                features: ["Marvel", "Star Wars", "Disney Classics", "Pixar"],
+                categories: ["action", "comedy"],
+                icon: "🏰",
+                color: "from-blue-600 to-blue-800"
+            },
+            {
+                name: "HBO Max",
+                description: "เนื้อหาพรีเมียมจาก HBO และ Warner Bros",
+                rating: 4.6,
+                price: "เริ่มต้น ฿199/เดือน",
+                features: ["HBO Series", "Warner Movies", "DC Comics", "คุณภาพสูง"],
+                categories: ["drama", "action"],
+                icon: "👑",
+                color: "from-purple-600 to-purple-800"
+            },
+            {
+                name: "Amazon Prime Video",
+                description: "แพลตฟอร์มจาก Amazon พร้อมเนื้อหาออริจินัล",
+                rating: 4.5,
+                price: "เริ่มต้น ฿99/เดือน",
+                features: ["Prime Originals", "หนังใหม่", "ซีรีส์", "ฟรีสำหรับสมาชิก Prime"],
+                categories: ["action", "drama", "comedy"],
+                icon: "📦",
+                color: "from-yellow-600 to-orange-600"
+            },
+            {
+                name: "Apple TV+",
+                description: "เนื้อหาออริจินัลคุณภาพสูงจาก Apple",
+                rating: 4.4,
+                price: "เริ่มต้น ฿99/เดือน",
+                features: ["Apple Originals", "คุณภาพ 4K HDR", "Dolby Atmos", "ไม่มีโฆษณา"],
+                categories: ["drama", "comedy"],
+                icon: "🍎",
+                color: "from-gray-700 to-gray-900"
+            },
+            {
+                name: "Paramount+",
+                description: "เนื้อหาจาก Paramount Pictures และ CBS",
+                rating: 4.3,
+                price: "เริ่มต้น ฿129/เดือน",
+                features: ["Paramount Movies", "CBS Shows", "Live Sports", "Kids Content"],
+                categories: ["action", "comedy", "drama"],
+                icon: "⭐",
+                color: "from-blue-500 to-indigo-600"
+            }
+        ];
+
+        let filteredPlatforms = [...platforms];
+
+        function renderPlatforms(platformsToRender = filteredPlatforms) {
+            const grid = document.getElementById('platformsGrid');
+            grid.innerHTML = platformsToRender.map(platform => `
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                    <div class="bg-gradient-to-r ${platform.color} p-6 text-white text-center">
+                        <div class="text-5xl mb-2">${platform.icon}</div>
+                        <h3 class="text-2xl font-bold">${platform.name}</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">${platform.description}</p>
+                        <div class="flex items-center mb-4">
+                            <div class="flex text-yellow-400 mr-2">
+                                ${'★'.repeat(Math.floor(platform.rating))}${'☆'.repeat(5-Math.floor(platform.rating))}
+                            </div>
+                            <span class="text-gray-600">${platform.rating}/5</span>
+                        </div>
+                        <div class="mb-4">
+                            <span class="text-2xl font-bold text-green-600">${platform.price}</span>
+                        </div>
+                        <div class="mb-6">
+                            <h4 class="font-semibold mb-2 text-gray-800">คุณสมบัติเด่น:</h4>
+                            <div class="flex flex-wrap gap-2">
+                                ${platform.features.map(feature => `
+                                    <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm">${feature}</span>
+                                `).join('')}
+                            </div>
+                        </div>
+                        <button onclick="showPlatformDetails('${platform.name}')" 
+                                class="w-full bg-gradient-to-r ${platform.color} text-white py-3 rounded-lg font-semibold hover:opacity-90 transition-opacity">
+                            ดูรายละเอียด
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function searchPlatforms() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            filteredPlatforms = platforms.filter(platform => 
+                platform.name.toLowerCase().includes(searchTerm) ||
+                platform.description.toLowerCase().includes(searchTerm) ||
+                platform.features.some(feature => feature.toLowerCase().includes(searchTerm))
+            );
+            renderPlatforms();
+        }
+
+        function filterByCategory(category) {
+            filteredPlatforms = platforms.filter(platform => 
+                platform.categories.includes(category)
+            );
+            renderPlatforms();
+            
+            // Scroll to platforms section
+            document.getElementById('platformsGrid').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function showPlatformDetails(platformName) {
+            const platform = platforms.find(p => p.name === platformName);
+            alert(`🎬 ${platform.name}\n\n${platform.description}\n\n⭐ คะแนน: ${platform.rating}/5\n💰 ราคา: ${platform.price}\n\n✨ คุณสมบัติ:\n${platform.features.map(f => `• ${f}`).join('\n')}\n\n📝 หมายเหตุ: นี่เป็นข้อมูลตัวอย่างเท่านั้น กรุณาตรวจสอบข้อมูลล่าสุดจากเว็บไซต์ทางการ`);
+        }
+
+        // Add search on Enter key
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchPlatforms();
+            }
+        });
+
+        // Reset filter button
+        function resetFilter() {
+            filteredPlatforms = [...platforms];
+            renderPlatforms();
+            document.getElementById('searchInput').value = '';
+        }
+
+        // Add reset button functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('searchInput');
+            searchInput.addEventListener('input', function() {
+                if (this.value === '') {
+                    resetFilter();
+                }
+            });
+        });
+
+        // Initial render
+        renderPlatforms();
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97a4136743f1893b',t:'MTc1NzA1Nzk5OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
